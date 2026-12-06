@@ -1,4 +1,4 @@
-name: Build Geode Mod
+nname: Build Geode Mod
 
 on:
   workflow_dispatch:
@@ -20,6 +20,7 @@ jobs:
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
+          platform: android64
           target: android64
           sdk: latest
 
@@ -28,3 +29,4 @@ jobs:
         with:
           name: geode-mod-android64
           path: ${{ steps.build.outputs.build-output }}
+
