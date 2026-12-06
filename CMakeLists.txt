@@ -3,4 +3,4 @@ project(mobile-rtx-mod)
 
 find_package(Geode REQUIRED)
 
-setup_geode_mod(${PROJECT_NAME})
+setup_geode_mod(${PROJECT_NAME} SRCS src/main.cpp)
