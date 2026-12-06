@@ -8,25 +8,23 @@ on:
 
 jobs:
   build:
-    name: Build Android
+    name: Build Android64
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
         with:
           submodules: recursive
 
-      - name: Install Geode CLI
-        uses: geode-sdk/install-geode-cli@main
-
       - name: Build Geode Mod
+        id: build
         uses: geode-sdk/build-geode-mod@main
         with:
-          target: Android64
+          target: android64
+          sdk: latest
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: geode-mod-android
-          path: build/*.geode
+          name: geode-mod-android64
+          path: ${{ steps.build.outputs.build-output }}
