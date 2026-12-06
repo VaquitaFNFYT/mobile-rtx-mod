@@ -1,4 +1,4 @@
-nname: Build Geode Mod
+name: Build Geode Mod
 
 on:
   workflow_dispatch:
@@ -29,4 +29,3 @@ jobs:
         with:
           name: geode-mod-android64
           path: ${{ steps.build.outputs.build-output }}
-
